@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Send Name to Google Sheet</title>
+</head>
+<body>
+  <h2>Enter Your Name</h2>
+  <form id="nameForm">
+    <input type="text" id="name" placeholder="Your name" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="response"></p>
+
+  <script>
+    document.getElementById('nameForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+
+      fetch('https://script.google.com/macros/s/AKfycbzoq5Y1pv-c3IoVYbTgmX4AFejBCIGaP4NySdyo10I/dev', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      })
+      .then(res => res.text())
+      .then(text => {
+        document.getElementById('response').innerText = text;
+        document.getElementById('nameForm').reset();
+      })
+      .catch(err => {
+        document.getElementById('response').innerText = 'Error: ' + err;
+      });
+    });
+  </script>
+</body>
+</html>
